@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title> Robotic End Effector System P1 ENGINEER 1P13 </title><meta name="data-notion-page-icon" content="✅"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%9C%85%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="bdfac515-601b-83f1-a61c-81810f35a127" class="page sans" data-notion-page-icon="✅"><header><img class="page-cover-image" src="image%207.png" style="object-position:center 22.040000000000003%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="✅"></span></div><h1 class="page-title" dir="auto"> Robotic End Effector System P1 ENGINEER 1P13 </h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="445ac515-601b-8031-a711-c166aa611d87" class="column-list" data-notion-column-list="" dir="auto"><div id="445ac515-601b-802c-b8be-f7d3580a2759" style="width:25%" class="column" data-notion-column-ratio="0.25" dir="auto"><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="9faac515-601b-836d-8053-01ef14a25ccc" dir="ltr"><div style="width:100%"><h2 id="bdaac515-601b-828d-a789-01035d20e622" class="" dir="auto">Table of Contents</h2><hr id="43bac515-601b-82b6-ad56-01fc36ef3262" dir="auto"/><nav id="636ac515-601b-82d0-bc76-019e56b4e435" class="block-color-gray_background table_of_contents" data-notion-highlight="gray_background" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#bdaac515-601b-828d-a789-01035d20e622">Table of Contents</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#445ac515-601b-806f-bb1c-d608946be71a">Skills Developed</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#a9fac515-601b-831d-98a9-0107dded0d12">Project Narrative</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#441ac515-601b-8031-b82c-e6d069f00139">Project Summary</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#f4dac515-601b-8273-93f9-8107e3e16ed9">Objective</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#fb1ac515-601b-838a-9312-01aec81beeb3">My Role</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#ee5ac515-601b-82f1-87b7-0141f77f791e">Outcome</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#b70ac515-601b-8399-8fb1-01575a2cd1bc">Personal Contributions  and Project’s Flow</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#823ac515-601b-828d-9791-81a440f4e1a3">Problem Conceptualization and Planning</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#e41ac515-601b-83af-8a96-8114bf5e57a0">Reading Week Break</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#513ac515-601b-82fb-8b05-819516f0adfe">Design Fabrication and Iterations</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#6d6ac515-601b-838e-a81a-0109b1e7a98a">Developing the Software</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#b1eac515-601b-82a3-b06b-01585da61dfc">Programming the Q-arm</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#ab3ac515-601b-825a-a43d-0153cee6eb96">Reflection     </a></div></nav></div></aside></div><div id="445ac515-601b-80f7-ae7f-d80529115a3a" style="width:75%" class="column" data-notion-column-ratio="0.75" dir="auto"><h2 id="445ac515-601b-806f-bb1c-d608946be71a" class="block-color-blue_background" data-notion-highlight="blue_background" dir="auto">Skills Developed</h2><div id="93aac515-601b-83fe-aaf3-0196f16653fb" class="collection-content" dir="ltr"><h4 class="collection-title">(Click each for more info)</h4><div class="collection-content-wrapper"><table class="collection-content"><colgroup><col style="width:100%"/></colgroup><thead><tr><th><span class="icon property-icon"><img src="https://app.notion.com/icons/font_gray.svg" style="width:14px;height:14px;display:block"/></span>Skill</th></tr></thead><tbody><tr id="574ac515-601b-8338-aaa4-816112f324d8"><td class="cell-title"><a href="Analyzing%20Design%20Practicality%20with%20Physics%20574ac515601b8338aaa4816112f324d8.html" data-notion-page-id="574ac515-601b-8338-aaa4-816112f324d8" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="🛠️"></span>Analyzing Design Practicality with Physics</a></td></tr><tr id="903ac515-601b-8281-ac9e-8138bb735fd4"><td class="cell-title"><a href="CAD%20with%20Autodesk%20Inventor%20903ac515601b8281ac9e8138bb735fd4.html" data-notion-page-id="903ac515-601b-8281-ac9e-8138bb735fd4" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="🛠️"></span>CAD with Autodesk Inventor</a></td></tr><tr id="790ac515-601b-820c-9dec-811c4c08a87f"><td class="cell-title"><a href="Engineering%20Design%20Drawings%20790ac515601b820c9dec811c4c08a87f.html" data-notion-page-id="790ac515-601b-820c-9dec-811c4c08a87f" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="🛠️"></span>Engineering Design Drawings</a></td></tr><tr id="a1eac515-601b-838c-a8fe-81de9ad1bbdc"><td class="cell-title"><a href="3D%20Printing%20a1eac515601b838ca8fe81de9ad1bbdc.html" data-notion-page-id="a1eac515-601b-838c-a8fe-81de9ad1bbdc" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="🛠️"></span>3D Printing</a></td></tr><tr id="441ac515-601b-80cf-999e-e1a3d2c01986"><td class="cell-title"><a href="Creating%20Flowcharts%20441ac515601b80cf999ee1a3d2c01986.html" data-notion-page-id="441ac515-601b-80cf-999e-e1a3d2c01986" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="💻"></span>Creating Flowcharts</a></td></tr><tr id="441ac515-601b-8067-9a9b-fb1c75b83b21"><td class="cell-title"><a href="Extracting%20Information%20from%20CSV%20441ac515601b80679a9bfb1c75b83b21.html" data-notion-page-id="441ac515-601b-8067-9a9b-fb1c75b83b21" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="💻"></span>Extracting Information from CSV</a></td></tr><tr id="441ac515-601b-8039-a277-d16d15ea1e06"><td class="cell-title"><a href="Programming%20a%20Physical%20Object%20in%20Python%20441ac515601b8039a277d16d15ea1e06.html" data-notion-page-id="441ac515-601b-8039-a277-d16d15ea1e06" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="💻"></span>Programming a Physical Object in Python</a></td></tr><tr id="03eac515-601b-82f6-ba3b-013b2588e39b"><td class="cell-title"><a href="Problem-solving%20and%20adaptability%2003eac515601b82f6ba3b013b2588e39b.html" data-notion-page-id="03eac515-601b-82f6-ba3b-013b2588e39b" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="👥"></span>Problem-solving and adaptability</a></td></tr><tr id="0d5ac515-601b-8322-b9c5-01085788db82"><td class="cell-title"><a href="Communication%200d5ac515601b8322b9c501085788db82.html" data-notion-page-id="0d5ac515-601b-8322-b9c5-01085788db82" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="👥"></span>Communication</a></td></tr><tr id="c30ac515-601b-8258-82fe-81c5cb39613d"><td class="cell-title"><a href="Collaboration%20c30ac515601b825882fe81c5cb39613d.html" data-notion-page-id="c30ac515-601b-8258-82fe-81c5cb39613d" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a"><span class="icon" data-emoji="👥"></span>Collaboration</a></td></tr></tbody></table></div><br/><br/></div><div id="441ac515-601b-80e6-8a60-e9b22345809d" class="collection-content" dir="ltr"><h4 class="collection-title">Project Timeline (Click each task for a brief overview)</h4><div class="collection-content-wrapper"><table class="collection-content"><colgroup><col style="width:100%"/></colgroup><thead><tr><th><span class="icon property-icon"><img src="https://app.notion.com/icons/font_gray.svg" style="width:14px;height:14px;display:block"/></span>Name</th></tr></thead><tbody><tr id="441ac515-601b-805b-9270-dd0eb65e32cd"><td class="cell-title"><a href="Problem%20Conceptualization%20and%20Planning%20441ac515601b805b9270dd0eb65e32cd.html" data-notion-page-id="441ac515-601b-805b-9270-dd0eb65e32cd" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a">Problem Conceptualization and Planning</a></td></tr><tr id="441ac515-601b-80f4-9bf8-defc4a4fc3b4"><td class="cell-title"><a href="Reading%20Week%20Break%20441ac515601b80f49bf8defc4a4fc3b4.html" data-notion-page-id="441ac515-601b-80f4-9bf8-defc4a4fc3b4" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a">Reading Week Break</a></td></tr><tr id="441ac515-601b-8074-a727-e3ff818d2a51"><td class="cell-title"><a href="Design%20Fabrication%20and%20Iterations%20441ac515601b8074a727e3ff818d2a51.html" data-notion-page-id="441ac515-601b-8074-a727-e3ff818d2a51" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a">Design Fabrication and Iterations</a></td></tr><tr id="441ac515-601b-8001-859d-fc6a4cc55330"><td class="cell-title"><a href="Developing%20the%20User-interface%20441ac515601b8001859dfc6a4cc55330.html" data-notion-page-id="441ac515-601b-8001-859d-fc6a4cc55330" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a">Developing the User-interface</a></td></tr><tr id="441ac515-601b-8032-b14b-fc9872bc77c4"><td class="cell-title"><a href="Programming%20the%20Q-arm%20441ac515601b8032b14bfc9872bc77c4.html" data-notion-page-id="441ac515-601b-8032-b14b-fc9872bc77c4" data-notion-space-id="78fac515-601b-81ba-981c-00032ffbc54a">Programming the Q-arm</a></td></tr></tbody></table></div><br/><br/></div></div></div><h1 id="a9fac515-601b-831d-98a9-0107dded0d12" class="block-color-teal_background" data-notion-highlight="teal_background" dir="auto">Project Narrative</h1><hr id="c66ac515-601b-835a-91d0-818f9eaff5a9" dir="auto"/><div id="b0fac515-601b-8357-a66d-011b3ea4d031" class="column-list" data-notion-column-list="" dir="auto"><div id="43eac515-601b-8050-bee7-ce32d30a886c" style="width:75%" class="column" data-notion-column-ratio="0.75" dir="auto"><h2 id="441ac515-601b-8031-b82c-e6d069f00139" class="block-color-blue_background" data-notion-highlight="blue_background" dir="auto">Project Summary</h2><h3 id="f4dac515-601b-8273-93f9-8107e3e16ed9" class="" dir="auto">Objective</h3><ul id="6dbac515-601b-8356-b917-018532f8f8fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Create a Q-arm end effector to move six fixed-position objects into the drop-off parcel (Figure 2)</li></ul><ul id="445ac515-601b-80ff-a915-ea4d9fb7c58b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Program user-interface of sign-up, login, pick up objects after barcode-based product selection, individual order and overall customer summaries. </li></ul><h3 id="fb1ac515-601b-838a-9312-01aec81beeb3" class="" dir="auto">My Role</h3><ul id="e7cac515-601b-8244-b6f7-01138abfd51c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Research and model designs in Autodesk Inventor and complete the engineering drawings and exploded view diagram</li></ul><ul id="445ac515-601b-8008-b3ae-c68fb071ef45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Design flowcharts for the main and pickup functions and create the customer summary function</li></ul><ul id="445ac515-601b-8067-b6d9-ecaa4dea7e39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Write the project report and help keep group members on track</li></ul><h3 id="ee5ac515-601b-82f1-87b7-0141f77f791e" class="" dir="auto">Outcome</h3><ul id="445ac515-601b-80bf-a817-fe1bae2fce5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Applied and honed designing, 3D-modeling, programming and collaborative skills when completing the project</span></strong></li></ul><ul id="fe6ac515-601b-825f-9a95-812403402f79" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The design (Figure 1) picked up the sponge, rook and D12 in the demonstration while the bottle and ramen bowl were picked up only in our testing time . Our design could not pick up the hat. </strong></li></ul><ul id="445ac515-601b-8020-85aa-de2c8330da8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">In the future, we’d make the design more compatible with the Q-arm’s functionality.</span></li></ul><p id="441ac515-601b-8047-ab52-eb84fb831e52" class="" dir="auto">
+</p><h2 id="b70ac515-601b-8399-8fb1-01575a2cd1bc" class="block-color-blue_background" data-notion-highlight="blue_background" dir="auto">Personal Contributions  and Project’s Flow</h2><aside class="block-color-brown_background callout" data-notion-callout="" data-notion-callout-icon="💡" data-notion-callout-background="brown_background" style="white-space:pre-wrap;display:flex" id="442ac515-601b-8025-96c8-cf117c65bc76" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="💡"></span></div><div style="width:100%"><p id="442ac515-601b-8098-a516-f7c834ae41cc" class="" dir="auto">Open the headings below for details about each step of the project; click the items in the timeline at the top to have a brief overview; click on the skills at the top to see what this project taught me</p></div></aside><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="823ac515-601b-828d-9791-81a440f4e1a3" style="display:inline-block">Problem Conceptualization and Planning</h3></summary><div class="indented"><p id="71dac515-601b-83c0-98ba-815d3bbc7c94" class="" dir="auto">We began by learning to operate the Q-arm and examining the requirements for the system The objects had a wide range of unique properties that make them harder to pick up (figure 3). <strong><span style="border-bottom:0.05em solid">That range made it important to think about how one end effector could interact with more than one type of object.</span></strong></p><ul id="442ac515-601b-8051-9946-fabe9ac4bc47" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Design constraints:</strong> The mechanism should be<strong><span style="border-bottom:0.05em solid"> light and work with the weak motor</span></strong>. Therefore, we had to <strong><span style="border-bottom:0.05em solid">consider the arm’s capabilities and its ability to grasp an object.</span></strong></li></ul><div data-notion-highlight="teal" dir="auto"><ul id="441ac515-601b-80bd-9734-e0ece40959ce" class="block-color-teal bulleted-list" data-notion-highlight="teal"><li style="list-style-type:disc"><strong>My contribution:</strong> I researched possible end-effector approaches and began<strong><span style="border-bottom:0.05em solid"> developing concepts in Autodesk Inventor</span></strong> to give the team concrete options to discuss.</li></ul></div><ul id="a5cac515-601b-8236-aaa8-01cb10df3c11" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Team decision:</strong> After reading week, I presented my syringe idea. We went forward with my syringe-inspired idea before later reconsidering its feasibility.</li></ul><div data-notion-highlight="blue" dir="auto"><ul id="653ac515-601b-8255-82a8-81b18d33184c" class="block-color-blue bulleted-list" data-notion-highlight="blue"><li style="list-style-type:disc"><strong>What I learned:</strong> This stage showed me that <strong><span style="border-bottom:0.05em solid">defining requirements and limitations early gives a design discussion focus</span></strong>. A mechanism may look promising in CAD, but it also needs to suit the objects, the robot and the available fabrication process.</li></ul></div><figure id="445ac515-601b-80e7-a786-dc76a2180ea0" class="image" style="text-align:right" data-notion-image="IMG_2945.jpeg.png" dir="ltr"><a href="IMG_2945.jpeg.png"><img style="width:576px" src="IMG_2945.jpeg.png"/></a><figcaption><em>Figure 3, close up picture of objects. </em></figcaption></figure><p id="0c9ac515-601b-8214-aefc-81000b36a4ca" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="e41ac515-601b-83af-8a96-8114bf5e57a0" style="display:inline-block">Reading Week Break</h3></summary><div class="indented"><p id="e1aac515-601b-825e-a1e3-81e31a0941d6" class="" dir="auto">During reading week, I used the break to investigate possible end-effector mechanisms and translate ideas into initial CAD concepts. This work gave the team a starting point for discussing how the Q-arm might handle the required objects.</p><ul id="8f9ac515-601b-8215-9151-81169e7caa76" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Research:</strong> I looked into possible approaches for an end effector, and <strong><span style="border-bottom:0.05em solid">I designed a syringe system that picks objects via a vacuum because it was unique and used by real robot arms in warehouses.  I did calculations and a 5ml syringe could pick up all the objects</span></strong> <span style="border-bottom:0.05em solid">(In depth calculations under ‘Analyzing Design Practicality with Physics’ under skills)</span></li></ul><ul id="bfcac515-601b-82e1-9a1d-01e059422554" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Concept development:</strong> <strong><span style="border-bottom:0.05em solid">I created initial models in Autodesk Inventor (figure 3). </span></strong>At the beginning, I didn’t know how to design parts and create assemblies, but <strong><span style="border-bottom:0.05em solid">completing this task encouraged me to learn the skills in depth.</span></strong></li></ul><div data-notion-highlight="teal" dir="auto"><ul id="5efac515-601b-8281-a429-01a3650268a9" class="block-color-teal bulleted-list" data-notion-highlight="teal"><li style="list-style-type:disc"><strong>Contribution to the team:</strong> Bringing concepts back to the group helped us move from identifying the problem toward choosing an initial design direction. We initially pursued was my syringe-inspired mechanism.</li></ul></div><div data-notion-highlight="blue" dir="auto"><ul id="9d5ac515-601b-837c-a9a0-014f54ac1921" class="block-color-blue bulleted-list" data-notion-highlight="blue"><li style="list-style-type:disc"><strong>What I learned:</strong> Developing early models helped me see the value of making an idea tangible before committing to it. It also prepared me to explain my reasoning and consider feedback from the team.</li></ul></div><figure id="445ac515-601b-808a-83a3-c675debfba87" class="image" data-notion-image="0585fd45-e0c7-4864-8c9d-e0b8bac18a9e.png" dir="ltr"><a href="0585fd45-e0c7-4864-8c9d-e0b8bac18a9e.png"><img style="width:454.7368421052631px" src="0585fd45-e0c7-4864-8c9d-e0b8bac18a9e.png"/></a><figcaption><em>Figure 4, initial CAD model of syringe design. Syringe is in grey. Blue is the gear attached to the motor. Red is the syringe plunger with teeth that mesh with the gear. Orange is a brace which ensures alignment during operation.</em></figcaption></figure></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="513ac515-601b-82fb-8b05-819516f0adfe" style="display:inline-block">Design Fabrication and Iterations</h3></summary><div class="indented"><ul id="d7dac515-601b-826f-ac1e-8134fcf1bac7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Initial concept and Issues: </strong>The printed syringe had <span style="border-bottom:0.05em solid">crevices where air could escape and</span> also <span style="border-bottom:0.05em solid">demanded considerable precision</span> from the printer  to print and Q-arm. Hence, with our equipment, the <strong><span style="border-bottom:0.05em solid">concept wouldn’t work despite theoretical promise.</span></strong></li></ul><ul id="853ac515-601b-822c-a9ea-013e573ece77" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Second design:</strong> <strong><span style="border-bottom:0.05em solid">We moved to a simpler chopstick-like end effector that I designed in Autodesk Inventor</span></strong>. It relied on friction to grip some objects, and we chose to add a rough surface at the contact points to improve grip.</li></ul><ul id="315ac515-601b-8356-9ade-01ca0757cf93" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Fabrication and iteration:</strong> I was in charge of getting the parts printed. Our design was <strong><span style="border-bottom:0.05em solid">iterated to deal with issues discovered</span></strong> when testing: adding a sponge for better grip, changing the sticks angle to be parallel to the ground among more (Figure 5).</li></ul><div data-notion-highlight="teal" dir="auto"><ul id="f7bac515-601b-82a9-8323-8188deb2f7a4" class="block-color-teal bulleted-list" data-notion-highlight="teal"><li style="list-style-type:disc"><strong>My contribution:</strong> I gave ideas for the iterations, developed and refined both CAD models, completed engineering drawings for the parts, and created an exploded view diagram. I also helped guide the design work.</li></ul></div><div data-notion-highlight="blue" dir="auto"><ul id="2eeac515-601b-82eb-a731-012ba72f4e54" class="block-color-blue bulleted-list" data-notion-highlight="blue"><li style="list-style-type:disc"><strong>What I learned:</strong> This process taught me to <span style="border-bottom:0.05em solid">evaluate idealized calculations against real manufacturing limitations, and to treat prototyping as a way to expose problems that may not be obvious in a model.</span></li></ul></div><div id="445ac515-601b-8005-b48f-d4431db61e09" class="column-list" data-notion-column-list="" dir="auto"><div id="445ac515-601b-806a-9079-d4a4cff28264" style="width:50.000000000000014%" class="column" data-notion-column-ratio="0.5000000000000001" dir="auto"><figure id="445ac515-601b-801c-8ab9-c6dc13eaecce" class="image" data-notion-image="image%202.png" dir="ltr"><a href="image%202.png"><img style="width:321.9886169433594px" src="image%202.png"/></a><figcaption><em>Figure 5, Front view of fixed part. We created a slanted edge on the left to match the slant of the hat. We added a rough edge of sponge to create friction. Side part sticking out is a rail just in case and object bounces left or right when picking up. Bottom is a suction cup to help pick up the bowl</em></figcaption></figure></div><div id="445ac515-601b-80b5-8c23-f02b8272e637" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="445ac515-601b-801a-9e0a-fb5f2d30f101" class="image" data-notion-image="image%203.png" dir="ltr"><a href="image%203.png"><img style="width:384px" src="image%203.png"/></a><figcaption><em>Figure 6, Exploded view of final design mounted on the provided Q-arm platform with parts list.</em></figcaption></figure></div></div></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="6d6ac515-601b-838e-a81a-0109b1e7a98a" style="display:inline-block">Developing the Software</h3></summary><div class="indented"><p id="9c9ac515-601b-82c5-b997-81083ae7e188" class="" dir="auto">The team divided the user-interface functions for a program that supported sign-up, login, barcode-based product selection, order collection and summaries.</p><div data-notion-highlight="teal" dir="auto"><ul id="568ac515-601b-8206-97e6-0197c6a6bf3d" class="block-color-teal bulleted-list" data-notion-highlight="teal"><li style="list-style-type:disc"><strong>My contribution:</strong> I developed the customer-summary function which turns a customer’s previous orders into a readable summary. I also <span style="border-bottom:0.05em solid">designed flowcharts</span> for the main program (Figure 7) and the object-pickup functions, helping outline how those parts of the system would be organized.</li></ul></div><ul id="196ac515-601b-83ca-bff0-812d89b69be4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>My customer summary function:</strong> The function first<span style="border-bottom:0.05em solid"> extracts the necessary info by searching </span><code><span style="border-bottom:0.05em solid">orders.csv</span></code> — more info in ‘Extracting Information from CSV’ under skills. It then <strong><span style="border-bottom:0.05em solid">presents the results as a formatted receipt (Figure 8)</span></strong>, giving the customer a summary rather than requiring them to interpret individual records in the CSV file.</li></ul><div data-notion-highlight="blue" dir="auto"><ul id="37fac515-601b-8225-a540-813e54a3a1bc" class="block-color-blue bulleted-list" data-notion-highlight="blue"><li style="list-style-type:disc"><strong>What I learned:</strong> This task helped me practice <span style="border-bottom:0.05em solid">extracting relevant records from a CSV file</span>, <span style="border-bottom:0.05em solid">organizing data</span> in a two-dimensional list and <span style="border-bottom:0.05em solid">using that data to calculate a meaningful result</span>. I also learned the <span style="border-bottom:0.05em solid">importance of abstraction</span> when planning a program</li></ul></div><div id="445ac515-601b-80fd-81d1-ebdbf14760be" class="column-list" data-notion-column-list="" dir="auto"><div id="445ac515-601b-80d1-a3d7-e5aedf0340d6" style="width:50.00000000000002%" class="column" data-notion-column-ratio="0.5000000000000002" dir="auto"><figure id="445ac515-601b-8040-bb89-f37ec23c4875" class="image" data-notion-image="image%204.png" dir="ltr"><a href="image%204.png"><img style="width:576.9885864257812px" src="image%204.png"/></a><figcaption><em>Figure 7, Flow chart of main function I made</em></figcaption></figure></div><div id="445ac515-601b-8069-95b1-d28397b1afc6" style="width:50.000000000000014%" class="column" data-notion-column-ratio="0.5000000000000001" dir="auto"><figure id="445ac515-601b-8068-8820-d4bd3a296a50" class="image" data-notion-image="57EA38B5-A2EF-4924-8AF0-58BF3C9702FC.png" dir="ltr"><a href="57EA38B5-A2EF-4924-8AF0-58BF3C9702FC.png"><img style="width:288px" src="57EA38B5-A2EF-4924-8AF0-58BF3C9702FC.png"/></a><figcaption><em>Figure 8, Example output of my customer summary function</em></figcaption></figure></div></div></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="b1eac515-601b-82a3-b06b-01585da61dfc" style="display:inline-block">Programming the Q-arm</h3></summary><div class="indented"><div data-notion-highlight="teal" dir="auto"><ul id="349ac515-601b-836a-a0a3-81c3d3773f0a" class="block-color-teal bulleted-list" data-notion-highlight="teal"><li style="list-style-type:disc"><strong>My contribution:</strong> I primarily outlined the Q-arm motion programs and chose a <strong><span style="border-bottom:0.05em solid">modular structure by planning individual functions for repeated tasks</span></strong>.</li></ul></div><ul id="1cbac515-601b-82fc-9abd-8114b9b4600d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Why modularity mattered:</strong> Testing proved to be arduous because of Q-arm imperfections, leading to constant editing of position values. <strong><span style="border-bottom:0.05em solid">Separating the tasks into smaller functions made it easier and faster to tweak the individual portion’s numbers without reworking the entire program.</span></strong><strong> </strong>Testing time was limited, so this efficient process was crucial.</li></ul><ul id="a1fac515-601b-83d8-98a1-81fc03666325" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Demonstration:</strong> On December 7, we picked up the sponge, rook and D12 live. We also had videos of successful bottle and ramen-bowl pickups, but the live demonstration did not show all required objects being picked up. Some videos are at the side bar</li></ul><div data-notion-highlight="blue" dir="auto"><ul id="6ddac515-601b-83dd-81f5-8199708cac17" class="block-color-blue bulleted-list" data-notion-highlight="blue"><li style="list-style-type:disc"><strong>What I learned:</strong> Hardware behavior can introduce uncertainty that software alone cannot eliminate. Planning code in smaller sections helped us adapt to that uncertainty and reinforced the value of testing the physical mechanism and motion program together.</li></ul></div><p id="565ac515-601b-8328-9a80-01241353bc78" class="" dir="auto"><em>Caption: The Q-arm picking up an object during testing or the final demonstration.</em></p></div></details></div><div id="447ac515-601b-807f-ace9-e54daabe9e2f" style="width:25%" class="column" data-notion-column-ratio="0.25" dir="auto"><figure id="447ac515-601b-80cd-8726-cd25e02701b2" class="image" data-notion-image="image%205.png" dir="ltr"><a href="image%205.png"><img style="width:192px" src="image%205.png"/></a><figcaption><em>Figure 1, image of our final prototype design mounted on to the Q-arm. The motor rotates the black gear which rotates the white gear, rotating the gray stick towards/away from the screwed-on white stick</em></figcaption></figure><figure id="445ac515-601b-808b-bf34-ec498391253f" class="image" data-notion-image="image%206.png" dir="ltr"><a href="image%206.png"><img style="width:384px" src="image%206.png"/></a><figcaption><em>Figure 2, image of the Q-arm and object set up</em></figcaption></figure><figure id="448ac515-601b-8090-8ec1-d6f0eb6f9227" dir="ltr"><div class="source"><a href="https://app.notion.comundefined"></a></div></figure></div></div><hr id="442ac515-601b-805d-94b4-caaea6edc399" dir="auto"/><h1 id="ab3ac515-601b-825a-a43d-0153cee6eb96" class="block-color-teal_background" data-notion-highlight="teal_background" dir="auto">Reflection     </h1><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="00dac515-601b-833f-b22c-01f118caf897" dir="ltr"><div style="width:100%"><p id="2fbac515-601b-82c1-a925-01da583d69bf" class="" dir="auto">I initially focused on developing a mechanism that could solve the problem in principle, but the syringe concept challenged my assumption that a promising idea would also be practical to manufacture and operate. The precision required from the printed parts and the Q-arm mattered as much as the concept itself.<strong><span style="border-bottom:0.05em solid"> Moving to a simpler design taught me to consider fabrication and equipment limitations early, rather than treating them as details to resolve after choosing a design. Regardless, preemptively printing the syringe was a good idea because the problem was caught earlier.</span></strong></p><p id="209ac515-601b-8255-9317-81825f5f42e0" class="" dir="auto">The Q-arm’s overheating, imprecision and unexpected power-offs also showed me the value of designing software for change. Breaking motions into functions made individual sections easier to adjust when testing exposed problems.<strong> </strong><strong><span style="border-bottom:0.05em solid">In future projects, I would continue using modular code and test important assumptions early, especially when hardware behavior is uncertain.</span></strong></p><p id="447ac515-601b-802a-8373-d0b3dc3a7aec" class="" dir="auto">Our final demonstration was a <strong><span style="border-bottom:0.05em solid">partial success</span></strong>: we picked up three objects live and had videos of two others. This result reminded me that a design’s performance in earlier testing is not the same as demonstrating a complete, reliable system. <strong><span style="border-bottom:0.05em solid">Next time, I would leave more time to test the integrated design and prepare for the conditions of the final demonstration.</span></strong></p><p id="932ac515-601b-831a-9d38-81c5dc8c6493" class="block-color-default" data-notion-highlight="default" dir="auto">I am proud that I<strong><span style="border-bottom:0.05em solid"> contributed across research, CAD, engineering drawings, programming, flowcharts and the report</span></strong>, but I also recognize that the project <strong><span style="border-bottom:0.05em solid">depended heavily on my input</span></strong>. I helped keep the team on track and supported members with deliverables, yet I <strong><span style="border-bottom:0.05em solid">should’ve engaged everyone</span></strong> earlier and <strong><span style="border-bottom:0.05em solid">invite more input</span></strong> before settling on a direction because they deferred to me. A broader range of ideas could lead to a stronger design and a smoother process.</p></div></aside><p id="447ac515-601b-8021-af63-d8e9944eb9ec" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
